@@ -28,14 +28,35 @@ openButton.addEventListener("click", function () {
 // Scratch to Reveal Animation
 
 const scratchCanvas = document.getElementById("scratchCanvas");
-const scratchHint = document.getElementById("scratchHint");
-
 const scratchCard = document.querySelector(".scratch-card");
+const flowerShower = document.getElementById("flowerShower");
 
 const ctx = scratchCanvas.getContext("2d");
 
 let isScratching = false;
 let scratchFinished = false;
+
+function startFlowerShower() {
+
+    if (!flowerShower) return;
+
+    flowerShower.innerHTML = "";
+
+    for (let i = 0; i < 24; i++) {
+
+        const flower = document.createElement("span");
+
+        flower.className = "falling-flower";
+        flower.textContent = i % 3 === 0 ? "🌸" : "🌺";
+        flower.style.setProperty("--x", `${Math.random() * 100}%`);
+        flower.style.setProperty("--size", `${14 + Math.random() * 16}px`);
+        flower.style.setProperty("--duration", `${4 + Math.random() * 3}s`);
+        flower.style.setProperty("--delay", `${Math.random() * 2}s`);
+        flower.style.setProperty("--drift", `${-45 + Math.random() * 90}px`);
+
+        flowerShower.appendChild(flower);
+    }
+}
 
 
 // Draw glitter heart
@@ -48,30 +69,42 @@ function drawGlitterHeart() {
 
     ctx.beginPath();
 
-    ctx.moveTo(150, 235);
+    ctx.moveTo(150, 238);
 
     ctx.bezierCurveTo(
-        15, 145,
-        25, 55,
-        95, 70
+        118, 205,
+        34, 150,
+        25, 86
     );
 
     ctx.bezierCurveTo(
-        125, 75,
-        145, 100,
-        150, 115
+        18, 42,
+        72, 20,
+        108, 48
     );
 
     ctx.bezierCurveTo(
-        155, 100,
-        175, 75,
-        205, 70
+        126, 61,
+        143, 80,
+        150, 96
     );
 
     ctx.bezierCurveTo(
-        275, 55,
-        285, 145,
-        150, 235
+        157, 80,
+        174, 61,
+        192, 48
+    );
+
+    ctx.bezierCurveTo(
+        228, 20,
+        282, 42,
+        275, 86
+    );
+
+    ctx.bezierCurveTo(
+        266, 150,
+        182, 205,
+        150, 238
     );
 
     ctx.closePath();
@@ -225,31 +258,9 @@ function checkScratchProgress() {
         scratchFinished = true;
 
         scratchCard.classList.add("revealed");
-
-        scratchHint.textContent =
-            "♥ Surprise! You're invited! ♥";
+        startFlowerShower();
 
     }
 
 }
 
-
-updateCountdown();
-
-setInterval(updateCountdown, 1000);
-
-
-// RSVP Button
-
-const rsvpButton = document.getElementById("rsvpButton");
-
-rsvpButton.addEventListener("click", function () {
-
-    document.getElementById("rsvpMessage").textContent =
-        "Thank you! We look forward to celebrating with you. ❤️";
-
-    rsvpButton.textContent = "Attendance Confirmed";
-
-    rsvpButton.disabled = true;
-
-});
