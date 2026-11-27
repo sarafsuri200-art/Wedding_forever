@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Engagement Invitation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Opening Envelope -->
+    <section class="envelope-screen" id="envelopeScreen">
+
+        <div class="envelope-content">
+
+            <p class="top-text">
+                YOU ARE CORDIALLY INVITED
+            </p>
+
+            <div class="envelope" id="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter">
+                    <p>Engagement Invitation</p>
+                    <h2>Shweta ♥ Vinayak</h2>
+                    <span>Save The Date</span>
+                </div>
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-flap"></div>
+
+                <button class="seal" id="openButton">
+                    ♥
+                </button>
+
+            </div>
+
+            <p class="click-text">
+                Click the seal to open your invitation
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Main Invitation -->
+    <main id="mainContent">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-overlay">
+
+                <p class="small-title">
+                    TOGETHER WITH THEIR FAMILIES
+                </p>
+
+                <h1>Shweta <span>♥</span> Vinayak</h1>
+
+                <p class="hero-subtitle">
+                    INVITE YOU TO CELEBRATE THEIR ENGAGEMENT
+                </p>
+
+                <div class="line"></div>
+
+                <h3>19 December 2026</h3>
+
+                <p>Saturday | 11:00 AM</p>
+
+                <a href="#details" class="discover-btn">
+                    Discover More ↓
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Invitation Message -->
+        <section class="invitation section">
+
+            <p class="small-title">A BEAUTIFUL BEGINNING</p>
+
+            <h2>Engagement Invitation</h2>
+
+            <p class="message">
+                With the blessings of our parents and family,
+                we invite you to join us as we celebrate the
+                beginning of our beautiful journey together.
+            </p>
+
+            <h1 class="couple-name">
+                Shweta ♥ Vinayak
+            </h1>
+
+            <p class="date-text">
+                DECEMBER 19, 2026
+            </p>
+
+        </section>
+
+
+        <!-- Scratch to Reveal Section -->
+
+<section class="scratch-section section" id="scratch">
+
+    <p class="small-title">A LITTLE SURPRISE FOR YOU</p>
+
+    <h2>Scratch to Reveal</h2>
+
+    <p class="scratch-description">
+        Scratch the beautiful heart below to reveal our special invitation.
+    </p>
+
+    <div class="scratch-card">
+
+        <!-- Hidden message -->
+        <div class="hidden-message">
+            <span>♥</span>
+            <h3>You're Invited!</h3>
+            <p>Join us to celebrate</p>
+            <h2>Shweta ♥ Vinayak</h2>
+            <p>19 December 2026</p>
+            <p>We can't wait to celebrate with you!</p>
+        </div>
+
+        <!-- Scratchable glitter heart -->
+        <canvas id="scratchCanvas"
+                width="300"
+                height="270">
+        </canvas>
+
+    </div>
+
+    <p class="scratch-hint" id="scratchHint">
+        ♥ Scratch the heart with your finger ♥
+    </p>
+
+</section>
+
+
+
+        <!-- Wedding Details -->
+        <section class="details section" id="details">
+
+            <p class="small-title">JOIN OUR CELEBRATION</p>
+
+            <h2>Wedding Details</h2>
+
+            <div class="details-card">
+
+                <div class="detail-icon">♡</div>
+
+                <h3>Wedding Ceremony</h3>
+
+                <p>Saturday, 19 December 2026</p>
+
+                <p>11:00 AM – 01:00 PM</p>
+
+                <div class="line"></div>
+
+                <h3>Wedding Venue</h3>
+
+                <p>Royal Palace Marriage Hall</p>
+
+                <p>Vijayapura, Karnataka</p>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Vijayapura+Karnataka"
+                    target="_blank"
+                    class="map-btn">
+                    View Location
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RSVP -->
+        <section class="rsvp section">
+
+            <p class="small-title">WE WOULD LOVE TO SEE YOU</p>
+
+            <h2>Will You Join Us?</h2>
+
+            <p>
+                Your presence will make our celebration
+                more special.
+            </p>
+
+            <button class="rsvp-btn" id="rsvpButton">
+                Confirm Attendance
+            </button>
+
+            <p id="rsvpMessage"></p>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <h2>Shweta ♥ Vinayak</h2>
+
+            <p>Two Hearts, One Beautiful Journey</p>
+
+            <p class="footer-date">
+                19 . 12 . 2026
+            </p>
+
+            <p>Made With Love ♥</p>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
