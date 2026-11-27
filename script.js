@@ -5,6 +5,7 @@ const openButton = document.getElementById("openButton");
 
 const envelopeScreen = document.getElementById("envelopeScreen");
 const mainContent = document.getElementById("mainContent");
+const openingFlowerShower = document.getElementById("openingFlowerShower");
 
 openButton.addEventListener("click", function () {
 
@@ -14,6 +15,7 @@ openButton.addEventListener("click", function () {
 
         envelopeScreen.classList.add("hide");
         mainContent.classList.add("show");
+        startFlowerShower(openingFlowerShower, 36);
 
         window.scrollTo({
             top: 0,
@@ -36,25 +38,27 @@ const ctx = scratchCanvas.getContext("2d");
 let isScratching = false;
 let scratchFinished = false;
 
-function startFlowerShower() {
+function startFlowerShower(container = flowerShower, count = 24) {
 
-    if (!flowerShower) return;
+    if (!container) return;
 
-    flowerShower.innerHTML = "";
+    container.innerHTML = "";
 
-    for (let i = 0; i < 24; i++) {
+    const flowers = ["🌸", "🌺", "🌼", "🌷", "💐"];
+
+    for (let i = 0; i < count; i++) {
 
         const flower = document.createElement("span");
 
         flower.className = "falling-flower";
-        flower.textContent = i % 3 === 0 ? "🌸" : "🌺";
+        flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
         flower.style.setProperty("--x", `${Math.random() * 100}%`);
         flower.style.setProperty("--size", `${14 + Math.random() * 16}px`);
         flower.style.setProperty("--duration", `${4 + Math.random() * 3}s`);
         flower.style.setProperty("--delay", `${Math.random() * 2}s`);
         flower.style.setProperty("--drift", `${-45 + Math.random() * 90}px`);
 
-        flowerShower.appendChild(flower);
+        container.appendChild(flower);
     }
 }
 
